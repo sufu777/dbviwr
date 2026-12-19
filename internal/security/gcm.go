@@ -8,7 +8,25 @@ import (
 )
 
 type GcmStorage struct {
-	gcm cipher.AEAD
+	//
+	kekGcm cipher.AEAD
+}
+
+func (g *GcmStorage) Encrypt(plain []byte) ([]byte, error) {
+	nonce, err := g.RandomNonce()
+	if err != nil {
+		return nil, err
+	}
+	return g.kekGcm.Seal(nil, nonce, plain, nil), nil
+}
+
+func (g *GcmStorage) Decrypt(cipher []byte) ([]byte, error) {
+	nonce, ciphertext := cipher[:g.kekGcm.NonceSize()], cipher[g.kekGcm.NonceSize():]
+	return g.kekGcm.Open(nil, nonce, ciphertext, nil)
+}
+
+func (g *GcmStorage) RandomNonce() ([]byte, error) {
+	return NewRandom(g.kekGcm.NonceSize())
 }
 
 // NewGcm 使用给定32位bytes初始化
@@ -25,7 +43,7 @@ func NewGcm(blockBytes []byte) (*GcmStorage, error) {
 		return nil, err
 	}
 	return &GcmStorage{
-		gcm: gcm,
+		kekGcm: gcm,
 	}, nil
 }
 
