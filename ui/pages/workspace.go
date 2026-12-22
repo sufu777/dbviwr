@@ -4,6 +4,7 @@ import (
 	"dbviwr/resources"
 	_ "embed"
 
+	"github.com/egoist/mygo"
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
@@ -42,7 +43,28 @@ func (w *WorkSpace) View() {
 }
 
 func (w *WorkSpace) OnNewConnection() {
-	println("新建链接")
+	window := mygo.CurrentWindow()
+	connPage := AddConnPage{}
+	// 根据当前窗口大小以及位置计算子窗口，尽量居中
+	w2, h2 := 600, 400
+	w1, h1 := window.Size()
+	x1, y1 := window.Position()
+	x2 := (w1-w2)/2 + x1
+	y2 := (h1-h2)/2 + y1
+	mygo.NewWindow(mygo.WindowOptions{
+		Title:             "新建连接",
+		Parent:            window,
+		Width:             w2,
+		Height:            h2,
+		Modal:             true,
+		HideWindowButtons: true,
+		Position: &mygo.Point{
+			X: x2,
+			Y: y2,
+		},
+		TitleBarStyle: mygo.TitleBarHidden,
+		Content:       ui.View(connPage.View),
+	})
 }
 
 func (w *WorkSpace) OnNewQuery() {

@@ -14,8 +14,8 @@ func main() {
 	mygo.App.WhenReady(func() {
 		mygo.NewWindow(mygo.WindowOptions{
 			Title:     "dbviwr",
-			Width:     480,
-			Height:    360,
+			Width:     720,
+			Height:    540,
 			MinWidth:  320,
 			MinHeight: 280,
 			// Opens where the user left it last time.
