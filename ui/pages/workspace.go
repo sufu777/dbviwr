@@ -34,7 +34,7 @@ func (w *WorkSpace) View() {
 				ui.Icon(resources.UnplugIconSvg)
 				ui.Text("新建链接")
 			})
-			ui.Button("").Style(operationButtonStyle).OnClick(func() {}).Children(func() {
+			ui.Button("").Style(operationButtonStyle).OnClick(w.OnNewQuery).Children(func() {
 				ui.Icon(resources.DatabaseSearchSvg)
 				ui.Text("新建查询")
 			})
@@ -68,5 +68,6 @@ func (w *WorkSpace) OnNewConnection() {
 }
 
 func (w *WorkSpace) OnNewQuery() {
-	println("新建查询")
+	window := mygo.CurrentWindow()
+	println(window.Size())
 }

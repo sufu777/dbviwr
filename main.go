@@ -14,12 +14,12 @@ func main() {
 	mygo.App.WhenReady(func() {
 		mygo.NewWindow(mygo.WindowOptions{
 			Title:     "dbviwr",
-			Width:     720,
-			Height:    540,
+			Width:     1300,
+			Height:    750,
 			MinWidth:  320,
 			MinHeight: 280,
 			// Opens where the user left it last time.
-			StateKey: "main",
+			//StateKey: "main",
 			// The window shows the interface MyGo draws, not a web page.
 			Content: ui.View(workSpace.View),
 		})
