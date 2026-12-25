@@ -12,6 +12,25 @@ type ConnectionDefinition struct {
 }
 
 type AddConnPage struct {
+	Name        *ui.Signal[string]
+	Host        *ui.Signal[string]
+	Port        *ui.Signal[float64]
+	Username    *ui.Signal[string]
+	TenantName  *ui.Signal[string]
+	ClusterName *ui.Signal[string]
+	Password    *ui.Signal[string]
+}
+
+func NewAddConnPage() *AddConnPage {
+	return &AddConnPage{
+		Name:        ui.NewSignal(""),
+		Host:        ui.NewSignal(""),
+		Port:        ui.NewSignal(3306.0),
+		Username:    ui.NewSignal(""),
+		TenantName:  ui.NewSignal(""),
+		ClusterName: ui.NewSignal(""),
+		Password:    ui.NewSignal(""),
+	}
 }
 
 func (a *AddConnPage) View() {
@@ -51,7 +70,29 @@ func (a *AddConnPage) View() {
 }
 
 func (a *AddConnPage) AddConnPanel() {
-	ui.Text("asdasd")
+	ui.Form(func() {
+		ui.Field("连接名称:", func() {
+			ui.TextInput(a.Name)
+		})
+		ui.Field("主机:", func() {
+			ui.TextInput(a.Host)
+		})
+		ui.Field("端口:", func() {
+			ui.NumberInput(a.Port, 0, 65535, 1)
+		})
+		ui.Field("用户名:", func() {
+			ui.TextInput(a.Username)
+		})
+		ui.Field("租户:", func() {
+			ui.TextInput(a.TenantName)
+		})
+		ui.Field("集群:", func() {
+			ui.TextInput(a.ClusterName)
+		})
+		ui.Field("密码:", func() {
+			ui.TextInput(a.Password).Password(true)
+		})
+	}).Style(s.Width(400), s.PaddingTop(10))
 }
 
 func (a *AddConnPage) Security() {

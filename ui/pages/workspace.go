@@ -44,9 +44,9 @@ func (w *WorkSpace) View() {
 
 func (w *WorkSpace) OnNewConnection() {
 	window := mygo.CurrentWindow()
-	connPage := AddConnPage{}
+	connPage := NewAddConnPage()
 	// 根据当前窗口大小以及位置计算子窗口，尽量居中
-	w2, h2 := 600, 400
+	w2, h2 := 800, 500
 	w1, h1 := window.Size()
 	x1, y1 := window.Position()
 	x2 := (w1-w2)/2 + x1
@@ -58,6 +58,7 @@ func (w *WorkSpace) OnNewConnection() {
 		Height:            h2,
 		Modal:             true,
 		HideWindowButtons: true,
+		DisableResize:     true,
 		Position: &mygo.Point{
 			X: x2,
 			Y: y2,
